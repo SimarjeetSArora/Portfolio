@@ -1,50 +1,62 @@
-import Simar from '../assets/simar.svg';
+import { motion, useAnimation, useInView } from "framer-motion";
+import { useEffect, useRef } from "react";
+import Simar from "../assets/simar.svg";
 
 export default function Hero() {
+  /* set up Intersection Observer */
+  const sectionRef = useRef(null);
+  const inView = useInView(sectionRef, { amount: 0.6 });
+  const controls = useAnimation();
+
+  /* replay animation each time section enters view */
+  useEffect(() => {
+    if (inView) {
+      controls.start("visible");
+    } else {
+      controls.start("hidden");
+    }
+  }, [inView, controls]);
+
+  /* variants */
+  const fadeSlideLeft = {
+    hidden: { opacity: 0, x: -40 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.8, ease: "easeOut" } },
+  };
+
   return (
     <section
       id="home"
-      className="relative h-screen flex items-center px-6 md:px-70 bg-gradient-to-b from-[rgba(20,15,30,0.85)] via-black to-black text-white overflow-hidden"
+      ref={sectionRef}
+      className="relative h-screen flex items-center px-6 md:px-30 bg-gradient-to-b from-[rgba(20,15,30,0.85)] via-black to-black text-white overflow-hidden"
     >
-      {/* Left: Text Section inside container */}
-      <div className="z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-center w-full h-full">
-        <div className="space-y-6 animate-fade-slide-left">
+      <div className="z-10 w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center h-full">
+        {/* Left: animated text */}
+        <motion.div
+          className="space-y-6 text-center md:text-left"
+          variants={fadeSlideLeft}
+          initial="hidden"
+          animate={controls}
+        >
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">
-            Hi, I’m <span className="text-[#b9a6f1]">Simarjeet Singh Arora</span>
+            Hi, I’m{" "}
+            <span className="text-[#b9a6f1]">Simarjeet Singh Arora</span>
           </h1>
-          <p className="text-lg md:text-xl text-white/80 max-w-md">
-            A passionate developer driven by creativity, curiosity, and clean
-            design. I build modern, purposeful applications that focuses on solving real world problems.
+          <p className="text-base md:text-xl text-white/80 max-w-md mx-auto md:mx-0">
+            A passionate designer and developer driven by creativity, curiosity,
+            and clean design. I build modern, purposeful applications that focus
+            on solving real‑world problems.
           </p>
-        </div>
+        </motion.div>
       </div>
 
-      {/* Right: Full-screen Image Positioned to Right */}
-      <div className="absolute right-0 top-4 h-full z-0">
+      {/* Right: edge‑pinned SVG */}
+      <div className="hidden md:block absolute right-0 top-3 h-full z-0">
         <img
           src={Simar}
           alt="Simarjeet Singh"
-          className="h-full object-cover"
+          className="h-full object-cover pointer-events-none select-none"
         />
       </div>
-
-      {/* Animations */}
-      <style jsx>{`
-        @keyframes fade-slide-left {
-          0% {
-            opacity: 0;
-            transform: translateX(-40px);
-          }
-          100% {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-
-        .animate-fade-slide-left {
-          animation: fade-slide-left 0.8s ease-out forwards;
-        }
-      `}</style>
     </section>
   );
 }
