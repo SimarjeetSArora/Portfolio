@@ -4,16 +4,13 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const sections = [
-    "about",
-    "experience",
-    "education",
-    "projects",
-    "designs",
-    "certifications",
-    "achievements",
-    "skills",
-    "resume",
-    "contact",
+    { id: "about", label: "About" },
+    { id: "experience", label: "Co-curriculars" },
+    { id: "education", label: "Education" },
+    { id: "skills", label: "Skills" },
+    { id: "projects", label: "Projects" },
+    { id: "achievements", label: "Achievements" },
+    { id: "contact", label: "Contact" },
   ];
 
   return (
@@ -28,9 +25,9 @@ export default function Navbar() {
 
         {/* Desktop Menu */}
         <ul className="hidden md:flex space-x-4 text-sm font-semibold ml-auto">
-          {sections.map((section, index) => (
+          {sections.map(({ id, label }, index) => (
             <li
-              key={section}
+              key={id}
               className="animate-fade-in-up"
               style={{
                 animationDelay: `${index * 0.1}s`,
@@ -38,13 +35,23 @@ export default function Navbar() {
               }}
             >
               <a
-                href={`#${section}`}
+                href={`#${id}`}
                 className="group inline-block px-4 py-2 rounded-full border border-[#6a569e]/30 bg-[#6a569e]/10 dark:bg-[#6a569e]/20 hover:bg-[#6a569e] hover:text-white transform transition-all duration-300 hover:scale-105 shadow-sm"
               >
-                {section.charAt(0).toUpperCase() + section.slice(1)}
+                {label}
               </a>
             </li>
           ))}
+          <li className="animate-fade-in-up" style={{ animationDelay: `${sections.length * 0.1}s`, animationFillMode: "both" }}>
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block px-4 py-2 rounded-full bg-[#6a569e] text-white hover:bg-[#7c68b3] transform transition-all duration-300 hover:scale-105 shadow-sm"
+            >
+              Resume
+            </a>
+          </li>
         </ul>
 
         {/* Hamburger Icon */}
@@ -80,35 +87,27 @@ export default function Navbar() {
       {/* Mobile Dropdown */}
       {isOpen && (
         <div className="md:hidden bg-black/80 text-white px-6 pb-4 space-y-2 transition-all duration-300">
-          {sections.map((section) => (
+          {sections.map(({ id, label }) => (
             <a
-              key={section}
-              href={`#${section}`}
+              key={id}
+              href={`#${id}`}
               onClick={() => setIsOpen(false)}
               className="block w-full px-4 py-2 rounded-full border border-[#6a569e]/30 bg-[#6a569e]/10 hover:bg-[#6a569e] text-center font-semibold"
             >
-              {section.charAt(0).toUpperCase() + section.slice(1)}
+              {label}
             </a>
           ))}
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsOpen(false)}
+            className="block w-full px-4 py-2 rounded-full bg-[#6a569e] text-white text-center font-semibold"
+          >
+            Resume
+          </a>
         </div>
       )}
-
-      {/* Animations */}
-      <style jsx>{`
-        @keyframes fade-in-up {
-          from {
-            opacity: 0;
-            transform: translateY(10px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        .animate-fade-in-up {
-          animation: fade-in-up 0.4s ease-out forwards;
-        }
-      `}</style>
     </header>
   );
 }

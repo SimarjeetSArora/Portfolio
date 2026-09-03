@@ -1,9 +1,9 @@
 import { motion, useAnimation, useInView } from "framer-motion";
 import { useEffect, useRef } from "react";
-import Simar from "../assets/simar.svg";
+import Simar from "../assets/simar.webp";
 
 export default function Hero() {
-  /* set up Intersection Observer */
+  /* set up Intersection Observer */
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { amount: 0.6 });
   const controls = useAnimation();
